@@ -1,0 +1,26 @@
+package com.yourcompany.controller;
+{{#each imports}}
+import {{this}};
+{{/each}}
+
+
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+public class {{capitalize modelName}} {
+
+{{#each fields}}
+
+    {{#if isPrimaryKey}}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    {{/if}}
+
+    {{#if isRequired}}@NotNull{{/if}}
+    private {{dataType}} {{fieldName}};
+
+{{/each}}
+}

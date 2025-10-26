@@ -1,0 +1,59 @@
+package com.yourcompany.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+
+import com.yourcompany.service.{{capitalize modelName}}Service;
+import com.yourcompany.model.{{capitalize modelName}}Entity;
+
+
+@RestController
+@RequestMapping("/api/{{modelNameLowercase}}s")
+public class {{capitalize modelName}}Controller {
+
+private final {{capitalize modelName}}Service {{modelNameLowercase}}Service;
+
+
+public {{capitalize modelName}}Controller({{capitalize modelName}}Service {{modelNameLowercase}}Service) {
+this.{{modelNameLowercase}}Service = {{modelNameLowercase}}Service;
+}
+
+
+    @PostMapping("/")
+    public ResponseEntity<{{capitalize modelName}}Entity> create{{capitalize modelName}}(@RequestBody {{capitalize modelName}}Entity {{modelNameLowercase}}Entity) {
+        {{capitalize modelName}}Entity created = {{modelNameLowercase}}Service.save({{modelNameLowercase}}Entity);
+        return ResponseEntity.ok(created);
+    }
+
+
+    @GetMapping
+    public ResponseEntity<List<{{capitalize modelName}}Entity>> getAll{{capitalize modelName}}s() {
+        List<{{capitalize modelName}}Entity> {{modelNameLowercase}}s = {{modelNameLowercase}}Service.findAll();
+            return ResponseEntity.ok({{modelNameLowercase}}s);
+            }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<{{capitalize modelName}}Entity> get{{capitalize modelName}}ById(@PathVariable {{primaryKeyJavaClassName}} id) {
+            return {{modelNameLowercase}}Service.findById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+            }
+
+
+    @PutMapping
+    public ResponseEntity<{{capitalize modelName}}Entity> update{{capitalize modelName}}(@RequestBody {{capitalize modelName}}Entity {{modelNameLowercase}}Entity) {
+            {{capitalize modelName}}Entity updated = {{modelNameLowercase}}Service.save({{modelNameLowercase}}Entity);
+              return ResponseEntity.ok(updated);
+            }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete{{capitalize modelName}}(@PathVariable {{primaryKeyJavaClassName}} id) {
+            {{modelNameLowercase}}Service.deleteById(id);
+               return ResponseEntity.noContent().build();
+            }
+
+
+ }

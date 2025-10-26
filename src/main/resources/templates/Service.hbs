@@ -1,0 +1,46 @@
+package com.yourcompany.service;
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
+
+import com.yourcompany.model.{{capitalize modelName}}Entity;
+import com.yourcompany.repository.{{capitalize modelName}}Repository;
+
+
+@Service
+public class {{capitalize modelName}}Service {
+
+private final {{capitalize modelName}}Repository {{modelNameLowercase}}Repository;
+
+
+    public {{capitalize modelName}}Service({{capitalize modelName}}Repository {{modelNameLowercase}}Repository) {
+            this.{{modelNameLowercase}}Repository = {{modelNameLowercase}}Repository;
+        }
+
+    public {{capitalize modelName}}Entity save({{capitalize modelName}}Entity {{modelNameLowercase}}Entity) {
+        return {{modelNameLowercase}}Repository.save({{modelNameLowercase}}Entity);
+        }
+
+
+
+        public List<{{capitalize modelName}}Entity> findAll() {
+            return {{modelNameLowercase}}Repository.findAll();
+    }
+
+
+
+    public Optional<{{capitalize modelName}}Entity> findById({{primaryKeyJavaClassName}} id) {
+        return {{modelNameLowercase}}Repository.findById(id);
+        }
+
+
+    public {{capitalize modelName}}Entity update({{capitalize modelName}}Entity {{modelNameLowercase}}Entity) {
+        return {{modelNameLowercase}}Repository.save({{modelNameLowercase}}Entity);
+        }
+
+
+    public void deleteById({{primaryKeyJavaClassName}} id) {
+        {{modelNameLowercase}}Repository.deleteById(id);
+        }
+ }
