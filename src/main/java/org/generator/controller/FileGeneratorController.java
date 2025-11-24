@@ -7,7 +7,7 @@ import org.generator.dto.ModelDefinitionRequest;
 import org.generator.dto.mapper.ModelMapper;
 import org.generator.model.ModelDefinition;
 import org.generator.service.CodeGeneratorService;
-import org.generator.service.FileGenerator;
+import org.generator.model.FileGenerator;
 import org.generator.utils.ZipUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;

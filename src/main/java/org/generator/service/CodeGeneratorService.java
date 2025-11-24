@@ -1,5 +1,6 @@
 package org.generator.service;
 
+import org.generator.model.FileGenerator;
 import org.generator.model.ModelDefinition;
 import org.generator.service.strategy.FileGeneratorStrategy;
 import org.springframework.stereotype.Service;
@@ -24,15 +25,13 @@ public class CodeGeneratorService {
                 .map(gFile -> {
                     try {
                         return gFile.generate(modelDefinition);
-                    } catch (IOException e) {
+                    } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
                 })
                 .toList();
         return generatedFiles;
     }
-
-
 
 
 

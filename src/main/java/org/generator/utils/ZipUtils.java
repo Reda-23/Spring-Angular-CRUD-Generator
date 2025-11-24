@@ -1,7 +1,7 @@
 package org.generator.utils;
 
 
-import org.generator.service.FileGenerator;
+import org.generator.model.FileGenerator;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;

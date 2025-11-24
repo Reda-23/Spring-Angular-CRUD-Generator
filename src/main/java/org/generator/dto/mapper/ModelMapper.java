@@ -24,6 +24,8 @@ public class ModelMapper {
         modelDefinition.setGenerateService(modelDefinitionRequest.isGenerateService());
         modelDefinition.setGenerateJpaEntity(modelDefinitionRequest.isGenerateJpaEntity());
         modelDefinition.setGenerateRepository(modelDefinitionRequest.isGenerateRepository());
+        modelDefinition.setGenerateAngularModel(modelDefinitionRequest.isGenerateAngularModel());
+        modelDefinition.setGenerateAngularService(modelDefinitionRequest.isGenerateAngularService());
 
         return modelDefinition;
     }

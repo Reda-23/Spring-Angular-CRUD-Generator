@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.generator.model.FieldDefinition;
 import org.generator.model.ModelDefinition;
-import org.generator.service.FileGenerator;
+import org.generator.model.FileGenerator;
 import org.generator.utils.HandleBarsProcessorUtil;
 import org.springframework.stereotype.Component;
 
@@ -31,7 +31,7 @@ public class RepositoryGeneratorStrategy implements FileGeneratorStrategy{
     @Override
     public FileGenerator generate(ModelDefinition modelDefinition) throws IOException {
         String content = this.processorUtil.processTemplate("Repository",createRepositoryContext(modelDefinition));
-        String fileName = modelDefinition.getModelName()+"Repository.java";
+        String fileName = EntityGeneratorStrategy.makeFirstLetterUppercase(modelDefinition.getModelName())+"Repository.java";
         return new FileGenerator(fileName,content);
     }
 

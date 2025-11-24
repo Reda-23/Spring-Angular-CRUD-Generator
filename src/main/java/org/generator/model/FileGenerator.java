@@ -1,4 +1,4 @@
-package org.generator.service;
+package org.generator.model;
 
 import lombok.Getter;
 

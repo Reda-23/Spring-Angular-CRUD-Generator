@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 
 import lombok.Setter;
 import org.generator.model.ModelDefinition;
-import org.generator.service.FileGenerator;
+import org.generator.model.FileGenerator;
 import org.generator.utils.HandleBarsProcessorUtil;
 import org.springframework.stereotype.Component;
 
@@ -21,6 +21,7 @@ import java.util.stream.Stream;
 @Component
 public class EntityGeneratorStrategy implements FileGeneratorStrategy{
 
+
     private final HandleBarsProcessorUtil util;
 
     public EntityGeneratorStrategy(HandleBarsProcessorUtil util) {
@@ -28,40 +29,22 @@ public class EntityGeneratorStrategy implements FileGeneratorStrategy{
     }
 
 
-    /**
-     *
-     * @param modelDefinition
-     * @return boolean
-     * this method checks if the Entity needs to be generated or not , by checking
-     * the boolean value in the modelDefinition object
-     */
+
 
     @Override
     public boolean shouldGenerate(ModelDefinition modelDefinition) {
         return modelDefinition.isGenerateJpaEntity();
     }
 
-    /**
-     * @param modelDefinition
-     * @return FileGenerator object
-     *  this is the method that generate the entity file ,
-     * it takes a Model definition object and create the content using the private method
-     * and compile it using the Handlebars Processor
-     * */
     @Override
     public FileGenerator generate(ModelDefinition modelDefinition) throws IOException {
         String content = this.util.processTemplate("Entity",createEntityContext(modelDefinition));
-        String modelName = modelDefinition.getModelName() + "Entity.java";
-        return new FileGenerator(modelName,content);
+
+        String fileName = makeFirstLetterUppercase(modelDefinition.getModelName()) + "Entity.java";
+        return new FileGenerator(fileName,content);
     }
 
 
-    /**
-     *
-     * @param definitionRequest
-     * @return Entity Context
-     * this method is used to map the ModelDefinition to An EntityContext Object
-     */
 
     public EntityContext createEntityContext(ModelDefinition definitionRequest){
         EntityContext entityContext = new EntityContext();
@@ -95,6 +78,8 @@ public class EntityGeneratorStrategy implements FileGeneratorStrategy{
     }
 
 
+
+
     @AllArgsConstructor
     @NoArgsConstructor
     @Getter
@@ -114,6 +99,14 @@ public class EntityGeneratorStrategy implements FileGeneratorStrategy{
         private String dataType;
         private boolean isPrimaryKey;
         private boolean isRequired;
+
+    }
+
+
+    static String makeFirstLetterUppercase(String filename){
+        String letter = String.valueOf(filename.charAt(0));
+        String s = filename.substring(1);
+        return letter.toUpperCase()+s;
 
     }
 

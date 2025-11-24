@@ -1,0 +1,29 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { I{{capitalize modelName}} } from './i-{{modelNameLowercase}}.model'; // Assumes naming convention
+
+@Injectable({ providedIn: 'root' })
+export class {{capitalize modelName}}Service {
+
+private readonly apiUrl = '/api/{{modelNameLowercase}}s';
+
+constructor(private http: HttpClient) {}
+
+
+
+// GET /api/{{modelNameLowercase}}s
+findAll(): Observable<I{{capitalize modelName}}[]> {
+return this.http.get<I{{capitalize modelName}}[]>(this.apiUrl);
+}
+
+// POST /api/{{modelNameLowercase}}s
+save(entity: I{{capitalize modelName}}): Observable<I{{capitalize modelName}}> {
+    return this.http.post<I{{capitalize modelName}}>(this.apiUrl, entity);
+        }
+
+        // GET /api/{{modelNameLowercase}}s/{id}
+        findById(id: {{tsPkType}}): Observable<I{{capitalize modelName}}> {
+            return this.http.get<I{{capitalize modelName}}>(`${this.apiUrl}/${id}`);
+                }
+                }

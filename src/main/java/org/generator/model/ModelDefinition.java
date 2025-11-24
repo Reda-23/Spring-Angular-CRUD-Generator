@@ -20,4 +20,6 @@ public class ModelDefinition {
     private boolean generateRepository;
     private boolean generateService;
     private boolean generateController;
+    private boolean generateAngularModel;
+    private boolean generateAngularService;
 }

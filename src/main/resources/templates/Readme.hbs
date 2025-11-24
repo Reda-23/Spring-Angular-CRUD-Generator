@@ -1,0 +1,87 @@
+Projet CRUD Généré : {{capitalize modelName}}
+
+Ce fichier ZIP contient le code source Full-Stack (Spring Boot et Angular TypeScript) complet pour le modèle {{capitalize modelName}}. Ce code est conçu pour être intégré dans n'importe quelle application Spring Boot et Angular standard.
+
+1. Exigences et Dépendances du Projet
+
+Pour que les fichiers Java générés (Entity, Repository, Service, Controller) se compilent et s'exécutent correctement, vous DEVEZ vous assurer que les dépendances suivantes sont incluses dans le pom.xml (ou build.gradle) de votre projet :
+
+Lombok: Requis pour la réduction du code passe-partout (annotations comme @Getter, @Setter, @NoArgsConstructor).
+
+Spring Boot Starter Web: Essentiel pour activer les points de terminaison de l'API REST et la fonctionnalité @RestController.
+
+Spring Boot Starter Data JPA: Fournit le framework pour Hibernate et la persistance en base de données, nécessaire pour les annotations JPA (@Entity, JpaRepository).
+
+Spring Boot Starter Validation (Jakarta): Permet la validation des Beans pour appliquer des règles de données sur les champs de votre Entité (comme @NotNull).
+
+Pilote de Base de Données (Database Driver): Vous devez inclure un pilote spécifique à la base de données choisie (ex : H2, PostgreSQL, MySQL) pour établir une connexion.
+
+2. Structure des Fichiers Générés
+
+Les fichiers suivants constituent le module CRUD complet et fonctionnel pour le modèle {{capitalize modelName}} :
+
+Fichier
+
+Couche/Type
+
+Description
+
+A. {{capitalize modelName}}Entity.java
+
+Backend / Entité JPA
+
+Définit la structure de la table de base de données, y compris les définitions de champs, la clé primaire (@Id), la stratégie d'auto-génération (@GeneratedValue) et les contraintes de validation.
+
+B. {{capitalize modelName}}Repository.java
+
+Backend / Accès aux Données
+
+L'interface Spring Data JPA responsable de la gestion des opérations de persistance et de requête de base (Créer, Lire, Mettre à jour, Supprimer).
+
+C. {{capitalize modelName}}Service.java
+
+Backend / Logique Métier
+
+Le composant central de la logique applicative, marqué de @Service et @Transactional. Cette couche orchestre le flux de données entre le Contrôleur et le Repository.
+
+D. {{capitalize modelName}}Controller.java
+
+Backend / Point de Terminaison d'API
+
+Le @RestController exposant les points de terminaison REST standards (POST, GET, PUT, DELETE) pour l'accès externe aux ressources {{capitalize modelName}}.
+
+E. i-{{modelNameLowercase}}.model.ts
+
+Frontend / Modèle TypeScript
+
+(NOUVEAU) Définit l'interface TypeScript sécurisée (interface) pour le modèle, assurant une forte typification des données côté client Angular.
+
+F. {{modelNameLowercase}}.service.ts
+
+Frontend / Service Angular
+
+(NOUVEAU) Le service Angular injecté qui utilise HttpClient pour interagir avec l'API REST générée (méthodes findAll, save, findById, etc.).
+
+G. README.md
+
+Documentation
+
+Ce fichier, fournissant la configuration du projet et les détails des fichiers.
+
+3. Comment Utiliser le Code Généré
+
+Extraire : Dézippez ce package et placez les fichiers .java dans la structure de packages appropriée au sein du répertoire source de votre projet Spring Boot principal.
+
+Configurer : Vérifiez que toutes les dépendances requises (énumérées dans la Section 1) sont présentes dans votre fichier de construction de projet.
+
+Exécuter : Démarrez votre application Spring Boot. Les points de terminaison de l'API REST seront automatiquement exposés et disponibles sous le chemin de base /api/{{modelNameLowercase}}s.
+
+4. Intégration Frontend (Angular)
+
+Les fichiers TypeScript générés sont conçus pour s'intégrer dans votre application Angular :
+
+i-{{modelNameLowercase}}.model.ts : Doit être importé dans vos composants et services Angular pour garantir la sécurité des types lors des appels API.
+
+{{modelNameLowercase}}.service.ts : Doit être déclaré comme un Provider et peut être injecté dans n'importe quel composant de votre application Angular pour commencer les appels CRUD immédiats au backend Spring Boot.
+
+Généré le : {{currentTime}}

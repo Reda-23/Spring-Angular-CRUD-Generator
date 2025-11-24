@@ -25,16 +25,7 @@ public class HandleBarsProcessorUtil {
         capitalizationHelper();
     }
 
-    /**
-     *
-     * @param templateName
-     * @param context
-     * @return
-     * @throws IOException
-     *
-     * this method takes data and merge it with the template blueprint
-     * to return the final source code file
-     */
+
     public String processTemplate(String templateName , Object context) throws IOException {
         Template template = handlebars.compile(templateName);
         return template.apply(context);

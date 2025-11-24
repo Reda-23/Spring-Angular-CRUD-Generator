@@ -1,8 +1,8 @@
-package com.yourcompany.controller;
+package com.yourcompany.model;
+
 {{#each imports}}
 import {{this}};
 {{/each}}
-
 
 
 @Getter
@@ -13,14 +13,12 @@ import {{this}};
 public class {{capitalize modelName}} {
 
 {{#each fields}}
-
     {{#if isPrimaryKey}}
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     {{/if}}
-
     {{#if isRequired}}@NotNull{{/if}}
     private {{dataType}} {{fieldName}};
-
 {{/each}}
+
 }
